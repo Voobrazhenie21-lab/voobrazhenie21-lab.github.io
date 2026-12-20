@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Маленькая пауза</title>
+<style>
+@font-face{font-family:p;src:url(Regular.ttf)}@font-face{font-family:p;src:url(Regular_Italic.ttf);font-style:italic}
+*{box-sizing:border-box}body{background:#09132b;color:#fff5df;margin:0;text-align:center;font:17px/1.5 Arial,sans-serif}
+#sky,#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky{width:min(100%,75svh);margin:auto;background:linear-gradient(transparent 10%,#07112ddb 38%,#08152ff0 62%,#07112a22),url(cards.webp) var(--x,50%) center/300% 100%;mask-image:linear-gradient(to right,transparent,#000 6% 94%,transparent)}
+#snow i{position:absolute;top:-6px;background:white;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+main{position:relative;min-height:100svh;display:grid;place-items:center;padding:80px 14px 40px}
+section{width:min(100%,440px);animation:in .65s both;text-wrap:balance;text-shadow:0 2px 12px #04122c}
+h1,h2{font:normal clamp(2.6rem,10vw,4.1rem)/1.12 p;margin:18px 0}h2{font-size:2rem}
+em,small{color:#ffdb91}small{letter-spacing:.16em;text-transform:uppercase;font-size:.79rem}
+button{cursor:pointer;border-radius:30px;padding:15px 25px;font:bold 16px Arial;min-height:44px;color:#302019;background:linear-gradient(115deg,#ffdb91,#ffedc0);border:1px solid #ffdd96}
+.light{background:none;color:inherit;border:0;font:15px Arial;text-decoration:underline;text-underline-offset:4px}
+#sound{position:fixed;z-index:5;right:12px;top:12px;font-size:14px;padding:10px 15px;background:#08142eeb;color:#ffe0a6}
+.box{background:#081632ed;border-radius:24px;border:1px solid #ffde935e;padding:24px 16px}.box button{margin-top:10px;width:100%}
+article{background:#fff3d9;color:#30202b;text-shadow:none;padding:22px 24px;border-radius:5px;outline:1px solid #b18343;outline-offset:-8px;text-align:left;font:17px/1.48 p}
+article h2,article em{color:#8a2639;font-style:italic}article strong{font:italic 1.85rem p;color:#873131}article p{margin:14px 0}article p:last-child{text-align:right}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="sky"></div><div id="snow"></div><audio id="music" preload="auto" loop src="snow.m4a"></audio><button hidden id="sound">Включить музыку</button><main aria-live="polite">✦</main>
+<script>
+const main=document.querySelector('main'),sound=document.querySelector('#sound'),track=document.querySelector('#music')
+let d
+for(let i=0;i<52;i++){let f=document.createElement('i');f.style.cssText='width:'+ (1+i%3)+'px;aspect-ratio:1;left:'+Math.random()*100+'%;opacity:.6;animation-duration:'+(9+i%14)+'s;animation-delay:-'+Math.random()*25+'s';document.querySelector('#snow').append(f)}
+function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}track.play().catch(()=>{track.controls=true;track.style='position:fixed;top:12px;left:5%;width:90%;z-index:6'})}
+track.onplaying=()=>{sound.textContent='Выключить музыку';track.controls=false}
+track.onpause=()=>sound.textContent='Включить музыку'
+sound.onclick=()=>track.paused?play():track.pause()
+function page(x,pos=50){document.querySelector('#sky').style.setProperty('--x',pos+'%');main.innerHTML='<section>'+x+'</section>';scrollTo(0,0)}
+function home(){track.pause();sound.hidden=true;page('<small>Для тебя, '+d[0]+'</small><h1>Маленькая<br><em>пауза</em></h1><p>Между декабрём и январём</p><button onclick="begin(true)">Открыть с музыкой</button><br><button class="light" onclick="begin(false)">Открыть в тишине</button>')}
+function begin(on){sound.hidden=false;if(on)play();page(`<div class="box"><small>Вопрос на минутку</small><h2>А что ты сейчас чувствуешь?</h2><p>Давно хотел спросить первым.</p><button onclick="answer(0)">Мне любопытно</button><button onclick="answer(1)">Хочу немного тишины</button><button onclick="answer(2)">А у нас точно хватит времени?</button></div>`,0)}
+function answer(i){page(`<div class="box"><small>✦</small><h2>${['Мне тоже.','Тогда помолчим.','Я засёк.'][i]}</h2><p>${['Особенно интересно, сколько секунд ты продержишься, прежде чем спросить «А ты?»','Я даже заранее написал всё, что хотел сказать. Можно просто посидеть здесь, пока идёт снег.','Впервые за всё время я подготовился заранее и даже знаю, с чего хочу начать.'][i]}</p><button onclick="letter()">Прочитать письмо</button></div>`,[50,0,100][i])}
+function letter(){page(`<article><h2>${d[0]},</h2><p>${d[1]}</p><strong>${d[2]}</strong><p>${d[3]}</p><p>${d[4]}</p><p>${d[5]}</p><p><em>С Новым годом!<br>${d[6]}</em></p></article><button class="light" onclick="home()">Вернуться к началу</button>`,100)}
+async function init(){
+if(!location.hash)return page('<h2>Маленькая пауза</h2><p>Чтобы открыть письмо, отсканируй код на открытке.</p>')
+try{
+const raw=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+const b=new Uint8Array(await(await fetch('note.bin')).arrayBuffer())
+d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))
+home()
+}catch{page('<p>Письмо не открылось. Проверь соединение или отсканируй код ещё раз.</p><button onclick="location.reload()">Попробовать снова</button>')}}
+init()
+</script></html>
