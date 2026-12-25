@@ -48,8 +48,8 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    2. i18n — HTML is the RU source of truth, EN lives here
    ============================================================ */
 const TITLES = {
-  ru: 'Алексей Жарков — Security Engineer / SOC / DFIR',
-  en: 'Aleksei Zharkou — Security Engineer / SOC / DFIR'
+  ru: 'Алексей Жарков — SOC Analyst L1',
+  en: 'Aleksei Zharkou — SOC Analyst L1'
 };
 
 const EN = {
@@ -63,7 +63,7 @@ const EN = {
 
   hero_kicker: 'root@zharkov: personal information-security hub',
   hero_name: 'ALEKSEI ZHARKOU',
-  hero_sub: 'I build low-false-positive detections, investigate multi-stage intrusions and automate security with code. Blue Team / DFIR · Pentest · DevSecOps.',
+  hero_sub: 'Looking for a SOC Analyst L1 role: Minsk / remote, open to offers. No commercial IT experience yet — I show study and open-source projects: detections, a 21-host Wazuh lab and Python automation.',
   hero_cta1: 'projects',
   hero_cta_radar: '3d-radar',
   hero_cv: 'resume RU',
@@ -72,19 +72,19 @@ const EN = {
   stat1: 'open-source security projects',
   stat2: 'pytest tests in CI',
   stat3: 'hosts in the SOC lab',
-  stat4: 'false positives (PipeShield)',
+  stat4: 'detection rules in Log Sentinel',
 
   about_title: 'cat about.txt',
-  about_p1: 'Hands-on security engineer: DFIR incident response, Wazuh SIEM SOC monitoring, infrastructure & Active Directory penetration testing, Python DevSecOps tooling. Author of open-source detection engines ThreatPulse, PipeShield and Log Sentinel — with mathematical false-positive suppression (Shannon entropy), multi-layer log correlation, Threat Intelligence enrichment and native OASIS SARIF 2.1.0 / Wazuh CDB integration.',
+  about_p1: 'Entry-level SOC analyst: completed the Skillbox cybersecurity programme, now studying ML Engineering. No commercial IT experience yet; my experience is study labs and open-source projects: Wazuh SIEM monitoring (21-host lab), a training incident investigation, and Python detection tools ThreatPulse, PipeShield and Log Sentinel (Shannon entropy, log correlation, SARIF / Wazuh CDB export).',
   about_p2: 'Five years of clinical psychology and university teaching — a deep grasp of the human factor (social engineering, phishing, insiders), cool head during critical incidents and the skill of explaining technical reports to non-technical leadership.',
-  about_li1: 'low-false-positive detections: Shannon entropy, multi-signal correlation;',
-  about_li2: 'investigations "from web shell to Domain Admin" with a full evidence chain;',
+  about_li1: 'detections in study projects: Shannon entropy and multi-signal correlation to cut false positives on test data;',
+  about_li2: 'training DFIR investigation of a DMZ and Active Directory compromise with an evidence chain and MITRE ATT&amp;CK mapping;',
   about_li3: 'AI-native development: directing Claude / Copilot agents with mandatory test verification.',
 
   id_name: 'Aleksei Zharkou',
-  id_role: 'Security Engineer · SOC · DFIR · Pentest',
+  id_role: 'SOC Analyst L1 · Blue Team / DFIR',
   id_base: 'base', id_base_v: 'Minsk, BY · remote / relocation',
-  id_focus: 'focus', id_focus_v: 'Blue Team · AD Pentest · DevSecOps',
+  id_focus: 'focus', id_focus_v: 'SOC monitoring · DFIR · detection engineering',
   id_stack: 'stack', id_stack_v: 'Python · Wazuh · Linux · AD',
 
   skills_title: 'nmap --arsenal -A', skills_sub: '// what I work with',
@@ -96,9 +96,18 @@ const EN = {
   sk3_b1: 'Python', sk3_b2: 'SAST / secret detection', sk3_b3: 'CI/CD security',
   sk4_t: 'Networks &amp; SysAdmin',
   sk4_b1: 'Linux', sk4_b2: 'Windows / AD admin', sk4_b3: 'Networks',
+  sk1_ev1: 'training chain in a lab domain: BloodHound, Kerberoasting, NTLM Relay — report with PoCs and a hardening plan;',
+  sk1_ev2: 'AD Sentinel: SPN / AS-REP / delegation audit, 18 pytest, HTML report;',
+  sk2_ev1: 'Wazuh SIEM: 21-host lab, 9 lab reports (Suricata, ELK, FIM, custom rules);',
+  sk2_ev2: 'Log Sentinel: 10 log-correlation rules, MITRE ATT&amp;CK mapping; training DFIR incident teardown;',
+  sk3_ev1: 'open-source Python tools: PipeShield (33 pytest, SARIF), ThreatPulse (18 pytest, PyPI);',
+  sk3_ev2: 'GitHub Actions CI, 90 pytest tests across projects in total;',
+  sk4_ev1: 'Linux/Windows in labs: systemd, auditd, Sysmon, Fail2ban, iptables segmentation;',
+  sk4_ev2: 'networking in study labs: VLAN, NAT/DHCP/DNS, Wireshark, Cisco Packet Tracer;',
   std_title: 'ls /standards',
 
-  proj_title: 'ls -la ~/projects', proj_sub: '// flagship work',
+  proj_title: 'ls -la ~/projects', proj_sub: '// 3 SOC flagships, the rest are additional study projects',
+  proj_flagships: 'SOC flagships', proj_more: 'additional study projects',
   p1_tag: 'Threat Intelligence &amp; SOC IOC enrichment · Wazuh CDB Ready',
   p1_li1: 'multi-IOC triage: IPv4/IPv6, domains, URLs, MD5/SHA1/SHA256 hashes, defang/refang;',
   p1_li2: 'offline heuristics: RFC 1918 / bogon filter, DGA botnets via Shannon entropy H(X)&gt;3.6, Tor exit nodes;',
@@ -108,7 +117,7 @@ const EN = {
   ph_li2: '0–100 threat scoring, Shannon entropy calculation, ThreatPulse enrichment & MITRE ATT&CK mapping;',
   ph_li3: 'standalone stdlib asyncio web dashboard, dynamic Wazuh CDB / Suricata rules & Telegram alerts.',
   p2_tag: 'DevSecOps SAST / CI-CD / JS Bundle Recon scanner',
-  p2_li1: 'hybrid secret detection: provider regexes + Shannon entropy H(X)&gt;3.8 → −90% false positives;',
+  p2_li1: 'hybrid secret detection: provider regexes + Shannon entropy H(X)&gt;3.8; noticeably cuts false positives on the test set;',
   p2_li2: 'JsReconAnalyzer: hidden /admin API routes, DOM-XSS sinks (innerHTML/eval), RFC1918 leaks behind WAF, .map SourceMaps;',
   p2_li3: 'CIS Docker Benchmarks, GitHub Actions audit, OASIS SARIF 2.1.0 export + HTML dashboard.',
   p3_tag: 'multi-layer log correlation for Linux / Web / Windows-Sysmon',
@@ -121,13 +130,13 @@ const EN = {
   p4_li2: 'WER AppCrash forensics: recovered deleted CVE-2019-0623 exploit, mimikatz via \\\\tsclient, CVE-2019-1458;',
   p4_li3: '21-host SIEM lab: Wazuh agents + auditd + FIM whodata + Fail2ban + TheHive escalation.',
   p5_t: 'AD Pentest Report <span class="ver">PTES / NIST</span>',
-  p5_tag: 'enterprise domain pentest: from SMB share to Domain Admin in &lt; 4 hours',
+  p5_tag: 'training pentest of a lab domain: from SMB share to Domain Admin, step-by-step chain in the report',
   p5_li1: 'chain: open SMB share with SSH keys (CVSS 9.8) → Kerberoasting (RC4) → NTLM Relay → GenericAll via BloodHound CE;',
   p5_li2: 'verified PoCs, CVSS v3.1 scoring, MITRE ATT&amp;CK mapping;',
   p5_li3: 'hardening roadmap: SMB signing, LAPS, gMSA, relay-attack defenses.',
   p6_tag: 'Python Security OOP engine with cryptographic FIM (SHA-256)',
   p6_li1: 'strict validation, input sanitization and PII masking;',
-  p6_li2: 'SHA-256 File Integrity Monitoring: real-time profile change tracking;',
+  p6_li2: 'SHA-256 File Integrity Monitoring: profile integrity checks by hash;',
   p6_li3: 'security unit tests: edge cases, sanitization, tamper resistance.',
   p9_ver: '9 lab works',
   p9_tag: 'SOC practice portfolio on a 21-host lab (VK Cloud &amp; Proxmox)',
@@ -136,11 +145,11 @@ const EN = {
   p9_li3: 'every work is a full report: topology, detection screenshots, MITRE ATT&amp;CK mapping.',
   link_demo: 'Demo', link_report: 'Report', link_radar: '3D Radar',
 
-  radar_title: '3d-threat-radar --realtime',
-  radar_sub: '// global telemetry: ThreatPulse + Wazuh SIEM',
-  radar_desc: 'Interactive 3D threat globe. Live telemetry of Tor relays, DGA botnets, and malware beacons intercepted by ThreatPulse heuristics in real-time.',
-  radar_stream_title: 'LIVE THREAT STREAM (INTERCEPTED IOCs)',
-  radar_inspector_lbl: 'INTERCEPTED INDICATOR (IOC):',
+  radar_title: '3d-threat-radar --simulation',
+  radar_sub: '// demo visualization: ThreatPulse + Wazuh SIEM',
+  radar_desc: 'Interactive 3D visualization on demo data: how Tor relays, DGA domains and IOCs scored by ThreatPulse heuristics could look. This is a demonstration simulation, not a live intercept feed.',
+  radar_stream_title: 'DEMO THREAT STREAM (SIMULATED IOCs)',
+  radar_inspector_lbl: 'SIMULATED INDICATOR (IOC):',
   btn_focus_minsk: '🎯 Focus Minsk SOC',
   btn_pause: '⏸️ Pause',
   btn_play: '▶️ Play',
@@ -148,10 +157,10 @@ const EN = {
 
   exp_title: 'tail -f ~/history.log', exp_sub: '// experience &amp; education',
   now: 'present', now2: 'present',
-  exp1_t: 'Cybersecurity Practitioner &amp; Open-Source Developer',
-  exp1_o: 'Independent · security projects &amp; labs',
-  exp1_p: 'Building and shipping open-source detection tools (PipeShield, Log Sentinel, ThreatPulse, MyProfile) with AI-assisted workflows, automated CI testing and production-grade PTES / NIST reports.',
-  exp1_n: 'focus: SOC / DFIR · AD Pentest · DevSecOps tooling',
+  exp1_t: 'Cybersecurity study projects &amp; open source',
+  exp1_o: 'Independent · study labs and open-source projects',
+  exp1_p: 'Building and publishing study open-source detection tools (PipeShield, Log Sentinel, ThreatPulse, MyProfile) with AI-assisted workflows, CI testing and lab reports (PTES / NIST as a format). No commercial IT experience yet.',
+  exp1_n: 'focus: SOC L1 · DFIR · detection engineering',
   exp2_t: 'Clinical Psychologist',
   exp2_o: 'Minsk Regional Clinical Center · private practice',
   exp2_p: 'Diagnostics, crisis counselling, high emotional load. Strict confidential reporting and personal-data protection.',
@@ -170,7 +179,7 @@ const EN = {
   ct_title: './connect.sh --secure', ct_sub: '// communication channels',
   c_phone: 'Phone',
   c_loc: 'Location', c_loc_v: 'Minsk, Belarus · remote / relocation',
-  ct_banner: 'Looking for: Junior SOC Analyst (L1/L2) · DFIR · Junior Pentester · Junior DevSecOps. I reply fast.',
+  ct_banner: 'Looking for: SOC Analyst L1 (Minsk / remote), open to offers. I reply fast.',
   ct_btn: 'discuss an offer',
   term_title: 'guest@zharkov: interactive_shell',
   term_ph: "type 'help' and hit Enter",
@@ -253,8 +262,8 @@ const Tabs = (() => {
    ============================================================ */
 const TypedRoles = (() => {
   const ROLES = {
-    ru: ['Security Engineer', 'SOC Analyst · Blue Team / DFIR', 'Junior Penetration Tester', 'DevSecOps · Detection Engineering'],
-    en: ['Security Engineer', 'SOC Analyst · Blue Team / DFIR', 'Junior Penetration Tester', 'DevSecOps · Detection Engineering']
+    ru: ['SOC Analyst L1 · Blue Team / DFIR', 'SOC Analyst L1 · Wazuh SIEM', 'SOC Analyst L1 · Detection Engineering'],
+    en: ['SOC Analyst L1 · Blue Team / DFIR', 'SOC Analyst L1 · Wazuh SIEM', 'SOC Analyst L1 · Detection Engineering']
   };
   const el = $('#typed');
   let roleIdx = 0, charIdx = 0, deleting = false, timer;
@@ -783,7 +792,7 @@ const Terminal = (() => {
         L('  clear       → очистить экран')
       ],
       whoami: [
-        L('Aleksei Zharkou — Security Engineer (SOC/DFIR · Pentest · DevSecOps)'),
+        L('Aleksei Zharkou — SOC Analyst L1 (Blue Team / DFIR), open to work'),
         L('Минск, Беларусь · удалёнка / гибрид / релокация'),
         L('статус: OPEN TO WORK', 'term-ok')
       ],
@@ -804,10 +813,10 @@ const Terminal = (() => {
         L('   → pip install threatpulse-cli | pypi.org/project/threatpulse-cli/'),
         L('02 HoneyNet      — Multi-Vector Honeypot (HTTP/SSH) & SOC Dashboard · 21 tests', 'term-ok'),
         L('   → github.com/Voobrazhenie21-lab/honeynet'),
-        L('03 PipeShield    — DevSecOps SAST scanner (−90% FP) · 33 tests'),
+        L('03 PipeShield    — DevSecOps SAST scanner · 33 tests'),
         L('04 Log Sentinel  — log correlation engine · 10 rules'),
         L('05 DFIR acme.skb — full breach investigation · 21 hosts'),
-        L('06 AD Pentest    — PTES report · Domain Admin < 4h'),
+        L('06 AD Pentest    — PTES lab report · training domain'),
         L('07 MyProfile     — Python Security OOP engine · FIM SHA-256'),
         L('08 AD Sentinel   — AD Posture Auditor (Kerberoasting / AS-REP / Delegations) · 18 tests'),
         L('09 SOC Labs      — 9 практических: Wazuh · Suricata · ELK · IR · стенд 21 хост'),
@@ -815,7 +824,7 @@ const Terminal = (() => {
       ],
       radar: [
         L('Переключение на 3D-радар киберугроз...'),
-        L('Глобальная телеметрия: ThreatPulse TI Engine + Wazuh SIEM', 'term-ok')
+        L('Демо-визуализация на симулированных данных: ThreatPulse + Wazuh SIEM', 'term-ok')
       ],
       contact: [
         L('telegram → @Voobrazhenie_20'),
@@ -864,7 +873,7 @@ const Terminal = (() => {
         L('  clear       → wipe the screen')
       ],
       whoami: [
-        L('Aleksei Zharkou — Security Engineer (SOC/DFIR · Pentest · DevSecOps)'),
+        L('Aleksei Zharkou — SOC Analyst L1 (Blue Team / DFIR), open to work'),
         L('Minsk, Belarus · remote / hybrid / relocation'),
         L('status: OPEN TO WORK', 'term-ok')
       ],
@@ -885,10 +894,10 @@ const Terminal = (() => {
         L('   → pip install threatpulse-cli | pypi.org/project/threatpulse-cli/'),
         L('02 HoneyNet      — Multi-Vector Honeypot (HTTP/SSH) & SOC Dashboard · 21 tests', 'term-ok'),
         L('   → github.com/Voobrazhenie21-lab/honeynet'),
-        L('03 PipeShield    — DevSecOps SAST scanner (−90% FP) · 33 tests'),
+        L('03 PipeShield    — DevSecOps SAST scanner · 33 tests'),
         L('04 Log Sentinel  — log correlation engine · 10 rules'),
         L('05 DFIR acme.skb — full breach investigation · 21 hosts'),
-        L('06 AD Pentest    — PTES report · Domain Admin < 4h'),
+        L('06 AD Pentest    — PTES lab report · training domain'),
         L('07 MyProfile     — Python Security OOP engine · FIM SHA-256'),
         L('08 AD Sentinel   — AD Posture Auditor (Kerberoasting / AS-REP / Delegations) · 18 tests'),
         L('09 SOC Labs      — 9 hands-on works: Wazuh · Suricata · ELK · IR · 21-host lab'),
@@ -896,7 +905,7 @@ const Terminal = (() => {
       ],
       radar: [
         L('Switching to 3D Cyber Threat Radar...'),
-        L('Global telemetry: ThreatPulse TI Engine + Wazuh SIEM', 'term-ok')
+        L('Demo visualization on simulated data: ThreatPulse + Wazuh SIEM', 'term-ok')
       ],
       contact: [
         L('telegram → @Voobrazhenie_20'),
