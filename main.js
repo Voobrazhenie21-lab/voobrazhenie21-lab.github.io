@@ -48,8 +48,8 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    2. i18n — HTML is the RU source of truth, EN lives here
    ============================================================ */
 const TITLES = {
-  ru: 'Алексей Жарков — SOC Analyst L1',
-  en: 'Aleksei Zharkou — SOC Analyst L1'
+  ru: 'Алексей Жарков — SOC Analyst L1 · AI/ML',
+  en: 'Aleksei Zharkou — SOC Analyst L1 · AI/ML'
 };
 
 const EN = {
@@ -63,7 +63,7 @@ const EN = {
 
   hero_kicker: 'root@zharkov: personal information-security hub',
   hero_name: 'ALEKSEI ZHARKOU',
-  hero_sub: 'Looking for a SOC Analyst L1 role: Minsk / remote, open to offers. No commercial IT experience yet — I show study and open-source projects: detections, a 21-host Wazuh lab and Python automation.',
+  hero_sub: 'Main role: SOC Analyst L1 (Minsk / remote, open to offers). Second direction: AI/ML — studying ML Engineering, building AI automation and projects with AI agents. No commercial IT experience yet — I show study and open-source projects: detections, a 21-host Wazuh lab, a Telegram bot with Google Sheets and Python automation.',
   hero_cta1: 'projects',
   hero_cta_radar: '3d-radar',
   hero_cv: 'resume RU',
@@ -75,24 +75,24 @@ const EN = {
   stat4: 'detection rules in Log Sentinel',
 
   about_title: 'cat about.txt',
-  about_p1: 'Entry-level SOC analyst: completed the Skillbox cybersecurity programme, now studying ML Engineering. No commercial IT experience yet; my experience is study labs and open-source projects: Wazuh SIEM monitoring (21-host lab), a training incident investigation, and Python detection tools ThreatPulse, PipeShield and Log Sentinel (Shannon entropy, log correlation, SARIF / Wazuh CDB export).',
+  about_p1: 'Entry-level SOC analyst: completed the Skillbox cybersecurity programme, now studying ML Engineering. No commercial IT experience yet; my experience is study labs and open-source projects: Wazuh SIEM monitoring (21-host lab), a training incident investigation, and Python detection tools ThreatPulse, PipeShield and Log Sentinel (Shannon entropy, log correlation, SARIF / Wazuh CDB export). In parallel I grow in AI/ML: ML Engineering studies, AI automation (Telegram bot with Google Sheets API, NovaSkill dashboard) and daily work with a team of AI agents.',
   about_p2: 'Five years of clinical psychology and university teaching — a deep grasp of the human factor (social engineering, phishing, insiders), cool head during critical incidents and the skill of explaining technical reports to non-technical leadership.',
   about_li1: 'detections in study projects: Shannon entropy and multi-signal correlation to cut false positives on test data;',
   about_li2: 'training DFIR investigation of a DMZ and Active Directory compromise with an evidence chain and MITRE ATT&amp;CK mapping;',
-  about_li3: 'AI-native development: directing Claude / Copilot agents with mandatory test verification.',
+  about_li3: 'AI/ML: studying ML Engineering, AI automation and work with AI agents with mandatory test verification;',
 
   id_name: 'Aleksei Zharkou',
-  id_role: 'SOC Analyst L1 · Blue Team / DFIR',
+  id_role: 'SOC Analyst L1 · AI/ML (ML Engineering student)',
   id_base: 'base', id_base_v: 'Minsk, BY · remote / relocation',
-  id_focus: 'focus', id_focus_v: 'SOC monitoring · DFIR · detection engineering',
-  id_stack: 'stack', id_stack_v: 'Python · Wazuh · Linux · AD',
+  id_focus: 'focus', id_focus_v: 'SOC monitoring · DFIR · AI automation · ML (studying)',
+  id_stack: 'stack', id_stack_v: 'Python · Wazuh · Linux · ML · API',
 
   skills_title: 'nmap --arsenal -A', skills_sub: '// what I work with',
   sk1_t: 'Offensive Security &amp; AD',
   sk1_b1: 'Active Directory attacks', sk1_b2: 'Web / AppSec', sk1_b3: 'Password attacks',
   sk2_t: 'Blue Team, SOC &amp; DFIR',
   sk2_b1: 'DFIR &amp; forensics', sk2_b2: 'Detection engineering', sk2_b3: 'SIEM monitoring',
-  sk3_t: 'DevSecOps &amp; Tooling',
+  sk3_t: 'DevSecOps, AI/ML &amp; Tooling',
   sk3_b1: 'Python', sk3_b2: 'SAST / secret detection', sk3_b3: 'CI/CD security',
   sk4_t: 'Networks &amp; SysAdmin',
   sk4_b1: 'Linux', sk4_b2: 'Windows / AD admin', sk4_b3: 'Networks',
@@ -102,12 +102,13 @@ const EN = {
   sk2_ev2: 'Log Sentinel: 10 log-correlation rules, MITRE ATT&amp;CK mapping; training DFIR incident teardown;',
   sk3_ev1: 'open-source Python tools: PipeShield (33 pytest, SARIF), ThreatPulse (18 pytest, PyPI);',
   sk3_ev2: 'GitHub Actions CI, 90 pytest tests across projects in total;',
+  sk3_ev3: 'AI/ML: studying ML Engineering; Telegram bot with Google Sheets API and NovaSkill dashboard as study AI projects;',
   sk4_ev1: 'Linux/Windows in labs: systemd, auditd, Sysmon, Fail2ban, iptables segmentation;',
   sk4_ev2: 'networking in study labs: VLAN, NAT/DHCP/DNS, Wireshark, Cisco Packet Tracer;',
   std_title: 'ls /standards',
 
-  proj_title: 'ls -la ~/projects', proj_sub: '// 3 SOC flagships, the rest are additional study projects',
-  proj_flagships: 'SOC flagships', proj_more: 'additional study projects',
+  proj_title: 'ls -la ~/projects', proj_sub: '// flagships: SOC + AI/ML, the rest are additional study projects',
+  proj_flagships: 'flagships: SOC + AI/ML', proj_more: 'additional study projects',
   p1_tag: 'Threat Intelligence &amp; SOC IOC enrichment · Wazuh CDB Ready',
   p1_li1: 'multi-IOC triage: IPv4/IPv6, domains, URLs, MD5/SHA1/SHA256 hashes, defang/refang;',
   p1_li2: 'offline heuristics: RFC 1918 / bogon filter, DGA botnets via Shannon entropy H(X)&gt;3.6, Tor exit nodes;',
@@ -143,6 +144,11 @@ const EN = {
   p9_li1: 'monitoring stack deployment: Wazuh SIEM + Suricata IDS + ELK/Winlogbeat — agents, FIM, custom rules;',
   p9_li2: 'network segmentation & iptables hardening, incident drills: brute-force, web attacks, lateral movement;',
   p9_li3: 'every work is a full report: topology, detection screenshots, MITRE ATT&amp;CK mapping.',
+  pai_ver: 'study projects',
+  pai_tag: 'Telegram bot with Google Sheets API · NovaSkill dashboard · AI agents',
+  pai_li1: 'Telegram bot integrated with the Google Sheets API: requests and data into a sheet without manual routine;',
+  pai_li2: 'NovaSkill — interactive sales-team dashboard (study test assignment);',
+  pai_li3: 'daily workflow with a team of AI agents and Notion as a shared context base; studying ML Engineering.',
   link_demo: 'Demo', link_report: 'Report', link_radar: '3D Radar',
 
   radar_title: '3d-threat-radar --simulation',
@@ -160,7 +166,7 @@ const EN = {
   exp1_t: 'Cybersecurity study projects &amp; open source',
   exp1_o: 'Independent · study labs and open-source projects',
   exp1_p: 'Building and publishing study open-source detection tools (PipeShield, Log Sentinel, ThreatPulse, MyProfile) with AI-assisted workflows, CI testing and lab reports (PTES / NIST as a format). No commercial IT experience yet.',
-  exp1_n: 'focus: SOC L1 · DFIR · detection engineering',
+  exp1_n: 'focus: SOC L1 · DFIR · AI automation · ML (studying)',
   exp2_t: 'Clinical Psychologist',
   exp2_o: 'Minsk Regional Clinical Center · private practice',
   exp2_p: 'Diagnostics, crisis counselling, high emotional load. Strict confidential reporting and personal-data protection.',
@@ -179,7 +185,7 @@ const EN = {
   ct_title: './connect.sh --secure', ct_sub: '// communication channels',
   c_phone: 'Phone',
   c_loc: 'Location', c_loc_v: 'Minsk, Belarus · remote / relocation',
-  ct_banner: 'Looking for: SOC Analyst L1 (Minsk / remote), open to offers. I reply fast.',
+  ct_banner: 'Looking for: SOC Analyst L1, plus junior AI/ML and AI automation (Minsk / remote), open to offers. I reply fast.',
   ct_btn: 'discuss an offer',
   term_title: 'guest@zharkov: interactive_shell',
   term_ph: "type 'help' and hit Enter",
@@ -262,8 +268,8 @@ const Tabs = (() => {
    ============================================================ */
 const TypedRoles = (() => {
   const ROLES = {
-    ru: ['SOC Analyst L1 · Blue Team / DFIR', 'SOC Analyst L1 · Wazuh SIEM', 'SOC Analyst L1 · Detection Engineering'],
-    en: ['SOC Analyst L1 · Blue Team / DFIR', 'SOC Analyst L1 · Wazuh SIEM', 'SOC Analyst L1 · Detection Engineering']
+    ru: ['SOC Analyst L1 · Blue Team / DFIR', 'AI/ML · ML Engineering (учёба)', 'SOC Analyst L1 · Wazuh SIEM', 'AI-автоматизация · ИИ-агенты'],
+    en: ['SOC Analyst L1 · Blue Team / DFIR', 'AI/ML · ML Engineering (учёба)', 'SOC Analyst L1 · Wazuh SIEM', 'AI-автоматизация · ИИ-агенты']
   };
   const el = $('#typed');
   let roleIdx = 0, charIdx = 0, deleting = false, timer;
@@ -792,7 +798,7 @@ const Terminal = (() => {
         L('  clear       → очистить экран')
       ],
       whoami: [
-        L('Aleksei Zharkou — SOC Analyst L1 (Blue Team / DFIR), open to work'),
+        L('Aleksei Zharkou — SOC Analyst L1 · AI/ML (ML Engineering student), open to work'),
         L('Минск, Беларусь · удалёнка / гибрид / релокация'),
         L('статус: OPEN TO WORK', 'term-ok')
       ],
@@ -873,7 +879,7 @@ const Terminal = (() => {
         L('  clear       → wipe the screen')
       ],
       whoami: [
-        L('Aleksei Zharkou — SOC Analyst L1 (Blue Team / DFIR), open to work'),
+        L('Aleksei Zharkou — SOC Analyst L1 · AI/ML (ML Engineering student), open to work'),
         L('Minsk, Belarus · remote / hybrid / relocation'),
         L('status: OPEN TO WORK', 'term-ok')
       ],
