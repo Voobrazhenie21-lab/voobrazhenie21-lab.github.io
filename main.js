@@ -108,7 +108,7 @@ const EN = {
   std_title: 'ls /standards',
 
   proj_title: 'ls -la ~/projects', proj_sub: '// flagships: SOC + AI/ML, the rest are additional study projects',
-  proj_flagships: 'flagships: SOC + AI/ML', proj_more: 'additional study projects',
+  proj_flagships: 'flagships: SOC · ML/Data Science · AI automation', proj_more: 'additional study projects',
   p1_tag: 'Threat Intelligence &amp; SOC IOC enrichment · Wazuh CDB Ready',
   p1_li1: 'multi-IOC triage: IPv4/IPv6, domains, URLs, MD5/SHA1/SHA256 hashes, defang/refang;',
   p1_li2: 'offline heuristics: RFC 1918 / bogon filter, DGA botnets via Shannon entropy H(X)&gt;3.6, Tor exit nodes;',
@@ -177,7 +177,15 @@ const EN = {
   exp3_n: 'security link: security-awareness training, clear reporting for C-level',
   exp4_t: '“Cybersecurity Specialist 2.0” Professional Program',
   exp4_o: 'professional program',
-  exp4_p: 'Infrastructure pentest, Active Directory security, SOC monitoring & incident response (Wazuh, TheHive, Sysmon), Linux/Windows administration, networking, Python. 100% completed, final DFIR diploma defended.',
+  exp4_p: 'Infrastructure pentest, Active Directory security, SOC monitoring & incident response (Wazuh, TheHive, Sysmon), Linux/Windows administration, networking, Python. Completed 12.10.2026: 13 module certificates + final certificate, DFIR diploma defended.',
+  pml_t: 'ML/Data Science: SberAvtopodpiska', pml_tag: 'predicting a user target action · study project',
+  pml_li1: '~1.86M sessions and ~15.7M events: EDA, features, model training and validation;',
+  pml_li2: 'ROC-AUC 0.70 against a 0.65 target (metrics from the accepted study presentation);',
+  pml_li3: 'a study FastAPI inference service. Study work — not commercial experience, not a deployed product.',
+  pml_stat: 'study project', now3: 'present',
+  exp6_t: 'ML/Data Science: Introduction to Data Science + Machine Learning Junior',
+  exp6_o: 'ML Engineer programme',
+  exp6_p: 'Introduction to Data Science completed with a final project (SberAvtopodpiska, ROC-AUC 0.70). Machine Learning Junior in progress; next up: clustering and k-means.',
   exp5_t: 'Psychology: Bachelor (2020) + Master (2021)',
   exp5_o: 'Baranavichy State University',
   exp5_p: 'Diagnostics and research publications — the analytical foundation that now strengthens investigation phases and social-engineering scenarios.',
@@ -269,7 +277,7 @@ const Tabs = (() => {
 const TypedRoles = (() => {
   const ROLES = {
     ru: ['SOC Analyst L1 · Blue Team / DFIR', 'AI/ML · ML Engineering (учёба)', 'SOC Analyst L1 · Wazuh SIEM', 'AI-автоматизация · ИИ-агенты'],
-    en: ['SOC Analyst L1 · Blue Team / DFIR', 'AI/ML · ML Engineering (учёба)', 'SOC Analyst L1 · Wazuh SIEM', 'AI-автоматизация · ИИ-агенты']
+    en: ['SOC Analyst L1 · Blue Team / DFIR', 'ML/Data Science · ML Engineering (studying)', 'SOC Analyst L1 · Wazuh SIEM', 'AI automation · AI agents']
   };
   const el = $('#typed');
   let roleIdx = 0, charIdx = 0, deleting = false, timer;
