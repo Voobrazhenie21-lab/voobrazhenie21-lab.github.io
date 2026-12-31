@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Спасибо, что ты рядом</title>
+<style>
+@font-face{font-family:Book;src:url(Regular.ttf)}@font-face{font-family:Book;src:url(Regular_Italic.ttf);font-style:italic}
+*{box-sizing:border-box}body{margin:0;background:#002629;color:#fff7e3;text-align:center;font:17px/1.5 Arial,sans-serif}
+body:before,#scene,#snow{content:'';position:fixed;inset:0;pointer-events:none}
+body:before{background:url(night.webp) center/cover;filter:blur(25px) brightness(.45)}
+#scene{width:min(100%,67svh);margin:auto;background:url(night.webp) center/100% 100%;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+#scene:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 18% 13% at 27% 76%,#ffb64070,transparent);animation:pulse 2.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.25}}#snow{overflow:hidden}i{position:absolute;top:-6px;aspect-ratio:1;border-radius:50%;background:white;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(21px,105vh)}}@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+main{position:relative;min-height:100svh;display:grid;place-items:center;padding:72px 14px 38px}
+main.cover{padding:12svh 8px 38svh}section{width:min(100%,462px);animation:enter .6s both;text-wrap:balance}
+h1,h2{font:400 2rem/1.18 Book;margin:12px 0}h1{font-size:min(12vw,6.6svh,64px)}
+em,small{color:#ffdb95}small{font:bold 12px Arial;letter-spacing:.18em;text-transform:uppercase}
+button{border:none;cursor:pointer;border-radius:60px;min-height:44px;padding:14px 22px;background:linear-gradient(110deg,#ffe7ab,#efbb62);color:#173832;font:bold 16px Arial}
+button:hover{filter:brightness(1.1)}.quiet{font:15px Arial;background:none;color:#fff7de;text-decoration:underline;text-underline-offset:4px}
+#music{position:fixed;top:12px;right:12px;z-index:5;font-size:14px;background:#002927ed;color:#ffdf96;border:1px solid #eac88488}
+article{background:#012d2cf5;box-shadow:0 12px 55px #001c1aae;padding:28px 22px;border-radius:20px;border:1px solid #ffdb9580}
+p{margin:16px 0}article p{text-wrap:pretty}article.paper{background:#fff5df;color:#183e38;outline:1px solid #b69960;outline-offset:-8px;border-radius:6px}
+.paper h2,.paper small,.paper em{color:#8b3023}.paper button{background:#0b4740;color:white}
+.mark{margin:16px auto;color:#ffe1a1;letter-spacing:.45em}
+.cover h1{margin:10px auto 18px}.stamp{color:#8b3023;font:bold 13px Arial;border:3px double;border-radius:5px;padding:6px 12px;display:inline-block;rotate:-5deg;margin:6px 0 24px}
+@media(max-aspect-ratio:67/100){#scene{mask-image:none}}
+@media(prefers-reduced-motion:reduce){*,#scene:after{animation:none!important}}
+</style>
+<div id="scene"></div><div id="snow"></div><audio id="song" loop preload="auto" src="light.m4a"></audio><button id="music" hidden>Включить музыку</button><main aria-live="polite">✦</main>
+<script>
+const main=document.querySelector('main'),music=document.querySelector('#music'),song=document.querySelector('#song')
+let d
+for(let j=0;j<48;j++){let f=document.createElement('i');f.style.cssText='width:'+(j%3+1)+'px;left:'+Math.random()*100+'%;opacity:.55;animation-duration:'+(9+j%12)+'s;animation-delay:-'+Math.random()*24+'s';document.querySelector('#snow').append(f)}
+function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}song.play().catch(()=>{music.textContent='Повторить звук'})}
+song.onplaying=()=>music.textContent='Выключить музыку'
+song.onpause=()=>music.textContent='Включить музыку'
+music.onclick=()=>song.paused?play():song.pause()
+function page(html,cover=false){main.className=cover?'cover':'';main.innerHTML='<section>'+html+'</section>';scrollTo(0,0)}
+function home(){music.hidden=true;song.pause();if(song.readyState)song.currentTime=0
+page(`<small>Тебе, ${d[0]}</small><h1>Спасибо, что<br><em>ты рядом</em></h1><button onclick="begin(true)">Открыть с музыкой</button><br><button class="quiet" onclick="begin(false)">Без музыки</button>`,true)}
+function begin(on){music.hidden=false;if(on)play()
+page(`<article class="paper"><small>С 1 января 2027 года</small><h2>Новогодний приказ</h2><p>${d[1]}</p><p>${d[2]}</p><p>Контроль за исполнением на старшую медсестру <b>не возлагать.</b></p><div class="stamp">ОБЖАЛОВАНИЮ НЕ ПОДЛЕЖИТ</div><br><button onclick="letter()">С приказом ознакомлена</button></article>`)}
+function letter(){page(`<article><small>А теперь серьёзно</small><h2><em>${d[3]}</em></h2><p>${d[4]}</p><p><b>${d[5]}</b></p><p>${d[6]}</p><p>${d[7]}</p><button onclick="wish()">Мои пожелания тебе</button></article>`)}
+function wish(){page(`<article class="paper"><small>2027</small><h2>С Новым годом,<br><em>${d[0]}!</em></h2><p>${d[8]}</p><p>${d[9]}</p><p>${d[10]}</p><button onclick="endCard()">И ещё одно желание</button></article>`)}
+function endCard(){page(`<article><p>${d[11]}</p><h1><em>«${d[12]}»</em></h1><div class="mark">· ✦ ·</div><h2 style="font-size:1.4rem">${d[13]}</h2><button class="quiet" onclick="home()">Прочитать ещё раз</button></article>`)}
+async function init(){
+ if(!location.hash)return page('<h2>Новогоднее письмо</h2><p>Открой полную ссылку или отсканируй QR-код с открытки.</p>',true)
+ try{
+ const raw=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ const b=new Uint8Array(await(await fetch('letter.bin')).arrayBuffer())
+ d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))
+ home()
+ }catch{page('<article>Письмо не открылось. Проверь интернет и открой ссылку целиком.<p><button onclick="location.reload()">Повторить</button></p></article>')}}
+init()
+</script></html>
